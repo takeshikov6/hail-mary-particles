@@ -27,7 +27,7 @@ const vertexShader = `
     float sizeVal = aSize * depthSize * (0.9 + 0.2 * turbulence);
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = sizeVal * (200.0 / -mvPosition.z);
+    gl_PointSize = sizeVal * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -40,7 +40,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.1, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     // Upper atmosphere: pale ammonia blue
     vec3 upperColor = vec3(0.6, 0.65, 0.8);

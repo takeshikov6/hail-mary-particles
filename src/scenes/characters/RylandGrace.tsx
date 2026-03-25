@@ -24,7 +24,7 @@ const vertexShader = `
     float sizeVal = aSize * scatterSize * (0.8 + 0.4 * pulse);
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = sizeVal * (200.0 / -mvPosition.z);
+    gl_PointSize = sizeVal * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -38,7 +38,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.15, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     // Warm white to pale blue
     vec3 warmWhite = vec3(0.85, 0.88, 1.0);
@@ -140,7 +140,7 @@ export function RylandGrace({ particleCount, speed, intensity, gravity }: SceneP
       vel[i * 3 + 1] = (Math.random() - 0.5) * 0.01
       vel[i * 3 + 2] = (Math.random() - 0.5) * 0.01
       ph[i] = Math.random()
-      sz[i] = Math.random() * 2.5 + 1.0
+      sz[i] = Math.random() * 1.4 + 0.6
     }
     return { positions: pos, homePositions: home, velocities: vel, phases: ph, sizes: sz }
   }, [count])

@@ -23,7 +23,7 @@ const vertexShader = `
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     float sizeMult = aType < 0.5 ? 0.8 : (1.0 + vAltitude * 0.5);
-    gl_PointSize = aSize * sizeMult * (200.0 / -mvPosition.z);
+    gl_PointSize = aSize * sizeMult * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -37,7 +37,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.15, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     // Surface: dark ochre/brown
     vec3 surfaceColor = vec3(0.4, 0.3, 0.15);

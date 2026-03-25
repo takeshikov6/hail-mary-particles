@@ -24,7 +24,7 @@ const vertexShader = `
     float sizeVal = aSize * (0.8 + 0.3 * pulse + aActivity * 0.5);
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = sizeVal * (200.0 / -mvPosition.z);
+    gl_PointSize = sizeVal * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -37,7 +37,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.15, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     // Green to yellow-green to white based on brightness/activity
     vec3 deepGreen = vec3(0.1, 0.4, 0.05);

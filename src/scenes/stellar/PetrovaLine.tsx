@@ -20,7 +20,7 @@ const vertexShader = `
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     float sizeMult = 1.0 + aBrightness * 0.8;
-    gl_PointSize = aSize * sizeMult * pulse * (200.0 / -mvPosition.z);
+    gl_PointSize = aSize * sizeMult * pulse * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -33,7 +33,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.1, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     // Near stars: bright white-yellow
     vec3 starColor = vec3(1.0, 0.95, 0.7);

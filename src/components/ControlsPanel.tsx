@@ -113,7 +113,7 @@ function Slider({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         style={{
-          background: `linear-gradient(90deg, ${accent}cc ${pct}%, #1a1a3a ${pct}%)`,
+          background: `linear-gradient(90deg, ${accent}cc ${pct}%, #222 ${pct}%)`,
         }}
       />
     </div>
@@ -123,13 +123,11 @@ function Slider({
 const styles: Record<string, React.CSSProperties> = {
   panel: {
     position: 'absolute',
-    bottom: 16,
-    right: 16,
-    background: 'rgba(12, 12, 32, 0.85)',
-    backdropFilter: 'blur(12px)',
-    border: '1px solid #1a1a3a',
-    borderRadius: 8,
-    padding: '14px 16px',
+    bottom: 12,
+    right: 12,
+    background: '#000',
+    border: '2px solid #333',
+    padding: '12px 14px',
     display: 'flex',
     flexDirection: 'column',
     gap: 10,
@@ -139,7 +137,7 @@ const styles: Record<string, React.CSSProperties> = {
   slider: {
     display: 'flex',
     flexDirection: 'column',
-    gap: 4,
+    gap: 5,
   },
   sliderHeader: {
     display: 'flex',
@@ -147,15 +145,14 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center',
   },
   sliderLabel: {
-    fontSize: 10,
-    color: '#8888aa',
+    fontSize: 9,
+    color: '#666',
     textTransform: 'uppercase' as const,
-    letterSpacing: 1,
-    fontWeight: 600,
+    letterSpacing: 2,
+    fontWeight: 700,
   },
   sliderValue: {
-    fontSize: 11,
-    color: '#6a6a8a',
-    fontFamily: 'var(--font-mono)',
+    fontSize: 10,
+    fontFamily: 'var(--font)',
   },
 }

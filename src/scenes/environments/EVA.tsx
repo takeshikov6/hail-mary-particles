@@ -29,7 +29,7 @@ const vertexShader = `
     float sizeVal = aSize * (0.9 + 0.2 * pulse);
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = sizeVal * (200.0 / -mvPosition.z);
+    gl_PointSize = sizeVal * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -42,7 +42,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.15, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     vec3 color;
     if (vType < 0.5) {
@@ -155,7 +155,7 @@ export function EVA({ particleCount, speed, intensity, gravity }: SceneProps) {
       vel[i * 3 + 1] = (Math.random() - 0.5) * 0.005
       vel[i * 3 + 2] = (Math.random() - 0.5) * 0.005
       ph[i] = Math.random()
-      sz[i] = Math.random() * 2.0 + 1.2
+      sz[i] = Math.random() * 1.2 + 0.6
       tp[i] = 0.0 // astronaut
     }
 

@@ -18,7 +18,7 @@ const vertexShader = `
     vBrightness = 0.5 + 0.5 * sin(uTime * uSpeed * 2.0 + aPhase * 6.28) * uIntensity;
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = aSize * (200.0 / -mvPosition.z);
+    gl_PointSize = aSize * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -32,7 +32,7 @@ const fragmentShader = `
     // Circular soft particle
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.2, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     // Color mix: deep green to bright yellow-green based on brightness
     vec3 deepGreen = vec3(0.1, 0.35, 0.08);

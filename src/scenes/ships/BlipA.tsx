@@ -33,7 +33,7 @@ const vertexShader = `
       size *= (1.0 + life * 1.5);
     }
 
-    gl_PointSize = size * (200.0 / -mvPosition.z);
+    gl_PointSize = size * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -46,7 +46,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.15, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     vec3 color;
 

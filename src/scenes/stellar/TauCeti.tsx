@@ -19,7 +19,7 @@ const vertexShader = `
     vBrightness = pulse * uIntensity;
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    float baseSize = aSize * (200.0 / -mvPosition.z);
+    float baseSize = aSize * (120.0 / -mvPosition.z);
     // Core particles slightly larger, flares bigger
     float sizeMult = aType < 0.5 ? 1.2 : (aType > 1.5 ? 1.8 : 1.0);
     gl_PointSize = baseSize * sizeMult;
@@ -35,7 +35,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.15, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     // Core: bright yellow-white plasma
     vec3 coreColor = vec3(1.0, 0.95, 0.7);

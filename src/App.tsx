@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Sidebar } from './components/Sidebar'
 import { SceneCanvas } from './components/SceneCanvas'
+import { GravityBg } from './components/GravityBg'
 import { useStore } from './store'
 import { scenes } from './scenes/registry'
 import { screenshotBridge } from './screenshotBridge'
@@ -47,19 +48,22 @@ export default function App() {
   }, [activeSceneId, togglePaused, resetControls, setActiveScene])
 
   return (
-    <div style={{ display: 'flex', width: '100vw', height: '100vh', overflow: 'hidden' }}>
-      <div
-        style={{
-          width: sidebarVisible ? 240 : 0,
-          minWidth: 0,
-          overflow: 'hidden',
-          transition: 'width 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-          flexShrink: 0,
-        }}
-      >
-        <Sidebar />
+    <>
+      <GravityBg />
+      <div style={{ display: 'flex', width: '100vw', height: '100vh', overflow: 'hidden', position: 'relative', zIndex: 1 }}>
+        <div
+          style={{
+            width: sidebarVisible ? 240 : 0,
+            minWidth: 0,
+            overflow: 'hidden',
+            transition: 'width 0.2s ease',
+            flexShrink: 0,
+          }}
+        >
+          <Sidebar />
+        </div>
+        <SceneCanvas />
       </div>
-      <SceneCanvas />
-    </div>
+    </>
   )
 }

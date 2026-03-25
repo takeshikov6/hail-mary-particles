@@ -18,40 +18,38 @@ export function Sidebar() {
     <aside style={styles.sidebar}>
       <div style={styles.logo}>
         <span style={styles.logoText}>HAIL MARY</span>
-        <span style={styles.logoSub}>Particle Simulator</span>
+        <span style={styles.logoSub}>PARTICLE SIMULATOR</span>
       </div>
       <nav style={styles.nav}>
         {categories.map((cat) => {
           const catScenes = scenes.filter((s) => s.category === cat)
           if (catScenes.length === 0) return null
+          const accent = categoryAccents[cat]
           return (
             <div key={cat} style={styles.group}>
-              <div style={{ ...styles.categoryLabel, color: categoryAccents[cat] }}>
+              <div style={{ ...styles.categoryLabel, color: accent }}>
                 {cat}
               </div>
               {catScenes.map((scene) => {
                 const isActive = activeSceneId === scene.id
-                const accent = categoryAccents[cat]
                 return (
                   <button
                     key={scene.id}
                     onClick={() => setActiveScene(scene.id, scene.defaultParticleCount)}
                     style={{
                       ...styles.item,
-                      borderLeft: isActive ? `2px solid ${accent}` : '2px solid transparent',
-                      paddingLeft: 14,
-                      background: isActive
-                        ? `linear-gradient(90deg, ${accent}18 0%, transparent 80%)`
-                        : 'transparent',
-                      color: isActive ? '#e0e0f0' : '#8888aa',
+                      borderLeft: isActive
+                        ? `3px solid ${accent}`
+                        : '3px solid transparent',
+                      background: isActive ? '#111' : 'transparent',
+                      color: isActive ? '#fff' : '#555',
                     }}
                   >
                     <span
                       style={{
                         ...styles.dot,
-                        backgroundColor: accent,
-                        opacity: isActive ? 1 : 0.35,
-                        boxShadow: isActive ? `0 0 6px ${accent}` : 'none',
+                        background: accent,
+                        opacity: isActive ? 1 : 0.3,
                       }}
                     />
                     <span style={styles.itemText}>{scene.name}</span>
@@ -71,8 +69,8 @@ const styles: Record<string, React.CSSProperties> = {
     width: 240,
     minWidth: 240,
     height: '100%',
-    background: '#0c0c20',
-    borderRight: '1px solid #1a1a3a',
+    background: '#000',
+    borderRight: '2px solid #333',
     display: 'flex',
     flexDirection: 'column',
     overflowY: 'auto',
@@ -80,57 +78,57 @@ const styles: Record<string, React.CSSProperties> = {
   },
   logo: {
     padding: '20px 16px 16px',
-    borderBottom: '1px solid #1a1a3a',
+    borderBottom: '2px solid #333',
     display: 'flex',
     flexDirection: 'column',
-    gap: 2,
+    gap: 4,
   },
   logoText: {
-    fontSize: 15,
-    fontWeight: 700,
-    letterSpacing: 2,
-    color: '#6e7fff',
+    fontSize: 16,
+    fontWeight: 800,
+    letterSpacing: 4,
+    color: '#fff',
   },
   logoSub: {
-    fontSize: 10,
-    color: '#5a5a7a',
-    letterSpacing: 1,
-    textTransform: 'uppercase' as const,
+    fontSize: 9,
+    fontWeight: 400,
+    color: '#555',
+    letterSpacing: 3,
   },
   nav: {
     flex: 1,
-    padding: '8px 0',
+    padding: '4px 0',
   },
   group: {
-    marginBottom: 4,
+    marginBottom: 0,
+    borderBottom: '1px solid #1a1a1a',
   },
   categoryLabel: {
     fontSize: 9,
-    fontWeight: 600,
-    letterSpacing: 1.5,
+    fontWeight: 700,
+    letterSpacing: 2,
     textTransform: 'uppercase' as const,
-    padding: '12px 16px 4px',
+    padding: '14px 16px 4px',
   },
   item: {
     display: 'flex',
     alignItems: 'center',
     gap: 8,
     width: '100%',
-    padding: '7px 16px',
+    padding: '8px 16px',
     border: 'none',
-    borderLeft: '2px solid transparent',
     background: 'transparent',
     cursor: 'pointer',
-    color: '#8888aa',
-    fontSize: 13,
+    color: '#555',
+    fontSize: 12,
+    fontFamily: 'var(--font)',
     textAlign: 'left' as const,
-    transition: 'background 0.2s, color 0.2s, border-color 0.2s',
-    boxSizing: 'border-box' as const,
+    transition: 'background 0.1s, color 0.1s',
   },
   dot: {
-    width: 6,
-    height: 6,
-    borderRadius: '50%',
+    width: 5,
+    height: 5,
+    borderRadius: 0,
     flexShrink: 0,
   },
   itemText: {

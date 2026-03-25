@@ -60,9 +60,9 @@ export function SceneCanvas() {
         camera={{ position: [0, 0, 15], fov: 60 }}
         gl={{ antialias: true, alpha: false, preserveDrawingBuffer: true }}
         frameloop={paused ? 'never' : 'always'}
-        style={{ background: '#060612' }}
+        style={{ background: '#000000' }}
       >
-        <color attach="background" args={['#060612']} />
+        <color attach="background" args={['#000000']} />
         <ambientLight intensity={0.1} />
         <StarField />
         <SceneRenderer />
@@ -99,7 +99,7 @@ const styles: Record<string, React.CSSProperties> = {
   overlay: {
     position: 'absolute',
     inset: 0,
-    background: '#060612',
+    background: '#000000',
     zIndex: 5,
   },
 }

@@ -22,7 +22,6 @@ export function SceneInfo() {
             style={{
               ...styles.swatch,
               background: color,
-              boxShadow: `0 0 6px ${color}88`,
             }}
           />
         ))}
@@ -34,37 +33,41 @@ export function SceneInfo() {
 const styles: Record<string, React.CSSProperties> = {
   info: {
     position: 'absolute',
-    bottom: 16,
-    left: 16,
+    bottom: 12,
+    left: 12,
     maxWidth: 320,
     zIndex: 10,
+    borderLeft: '2px solid #333',
+    paddingLeft: 10,
   },
   category: {
     fontSize: 9,
-    fontWeight: 600,
-    letterSpacing: 1.5,
+    fontWeight: 700,
+    letterSpacing: 3,
     textTransform: 'uppercase' as const,
-    marginBottom: 2,
+    marginBottom: 3,
   },
   name: {
-    fontSize: 18,
-    fontWeight: 600,
-    color: '#e0e0f0',
+    fontSize: 16,
+    fontWeight: 800,
+    color: '#fff',
+    letterSpacing: 1,
     marginBottom: 4,
+    textTransform: 'uppercase' as const,
   },
   description: {
-    fontSize: 12,
-    color: '#6a6a8a',
+    fontSize: 11,
+    color: '#555',
     lineHeight: 1.5,
     marginBottom: 8,
   },
   swatches: {
     display: 'flex',
-    gap: 6,
+    gap: 4,
   },
   swatch: {
-    width: 10,
-    height: 10,
-    borderRadius: '50%',
+    width: 8,
+    height: 8,
+    borderRadius: 0,
   },
 }

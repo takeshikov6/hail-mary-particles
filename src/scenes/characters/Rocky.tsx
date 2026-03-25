@@ -35,7 +35,7 @@ const vertexShader = `
     heatSize *= (1.0 + vibration);
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = heatSize * (200.0 / -mvPosition.z);
+    gl_PointSize = heatSize * (120.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -49,7 +49,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.1, 0.5, d);
+    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
 
     // Three-color gradient based on heat:
     // Cold: dark rocky brown (0.25, 0.15, 0.05)
@@ -161,7 +161,7 @@ export function Rocky({ particleCount, speed, intensity, gravity }: SceneProps) 
       vel[i * 3 + 1] = (Math.random() - 0.5) * 0.005
       vel[i * 3 + 2] = (Math.random() - 0.5) * 0.005
       ph[i] = Math.random()
-      sz[i] = Math.random() * 2.5 + 1.2
+      sz[i] = Math.random() * 1.4 + 0.7
     }
     return {
       positions: pos,
