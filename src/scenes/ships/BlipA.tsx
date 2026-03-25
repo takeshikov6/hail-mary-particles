@@ -33,7 +33,7 @@ const vertexShader = `
       size *= (1.0 + life * 1.5);
     }
 
-    gl_PointSize = size * (120.0 / -mvPosition.z);
+    gl_PointSize = size * (55.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -46,7 +46,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
+    float alpha = 1.0 - smoothstep(0.42, 0.5, d);
 
     vec3 color;
 
@@ -79,7 +79,7 @@ export function BlipA({ particleCount, speed, intensity, gravity }: SceneProps) 
   const meshRef = useRef<THREE.Points>(null)
   const materialRef = useRef<THREE.ShaderMaterial>(null)
 
-  const count = Math.min(particleCount || 3500, 10000)
+  const count = Math.min(particleCount || 9000, 25000)
 
   const hullCount = Math.floor(count * 0.65)
   const ventCount = count - hullCount
@@ -119,7 +119,7 @@ export function BlipA({ particleCount, speed, intensity, gravity }: SceneProps) 
 
       typ[idx] = TYPE_HULL
       ph[idx] = Math.random()
-      sz[idx] = 1.2 + Math.random() * 1.0
+      sz[idx] = 0.5 + Math.random() * 0.4
       vel[idx * 3] = 0
       vel[idx * 3 + 1] = 0
       vel[idx * 3 + 2] = 0
@@ -150,7 +150,7 @@ export function BlipA({ particleCount, speed, intensity, gravity }: SceneProps) 
 
       typ[idx] = TYPE_VENT
       ph[idx] = Math.random() // stagger lifecycle
-      sz[idx] = 2.0 + Math.random() * 2.5
+      sz[idx] = 0.8 + Math.random() * 1.0
       idx++
     }
 

@@ -35,7 +35,7 @@ const vertexShader = `
       size *= 1.8;
     }
 
-    gl_PointSize = size * (120.0 / -mvPosition.z);
+    gl_PointSize = size * (55.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -48,7 +48,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
+    float alpha = 1.0 - smoothstep(0.42, 0.5, d);
 
     vec3 color;
 
@@ -80,7 +80,7 @@ export function HailMary({ particleCount, speed, intensity, gravity }: SceneProp
   const meshRef = useRef<THREE.Points>(null)
   const materialRef = useRef<THREE.ShaderMaterial>(null)
 
-  const count = Math.min(particleCount || 5000, 15000)
+  const count = Math.min(particleCount || 12000, 30000)
 
   // Allocate particles across systems
   const hullCount = Math.floor(count * 0.50)
@@ -108,7 +108,7 @@ export function HailMary({ particleCount, speed, intensity, gravity }: SceneProp
       pos[idx * 3 + 2] = z
       typ[idx] = TYPE_HULL
       ph[idx] = Math.random()
-      sz[idx] = 1.2 + Math.random() * 1.0
+      sz[idx] = 0.5 + Math.random() * 0.4
       vel[idx * 3] = 0
       vel[idx * 3 + 1] = 0
       vel[idx * 3 + 2] = 0
@@ -125,7 +125,7 @@ export function HailMary({ particleCount, speed, intensity, gravity }: SceneProp
       pos[idx * 3 + 2] = (Math.random() - 0.5) * 0.3
       typ[idx] = TYPE_RING
       ph[idx] = theta / (Math.PI * 2) // store angle as phase for rotation
-      sz[idx] = 1.5 + Math.random() * 1.2
+      sz[idx] = 0.6 + Math.random() * 0.5
       vel[idx * 3] = 0
       vel[idx * 3 + 1] = 0
       vel[idx * 3 + 2] = 0
@@ -142,7 +142,7 @@ export function HailMary({ particleCount, speed, intensity, gravity }: SceneProp
       pos[idx * 3 + 2] = -4.0 + zOff
       typ[idx] = TYPE_ENGINE
       ph[idx] = Math.random()
-      sz[idx] = 1.8 + Math.random() * 2.0
+      sz[idx] = 0.7 + Math.random() * 0.8
       // Initial velocity: streaming backward
       vel[idx * 3] = (Math.random() - 0.5) * 0.02
       vel[idx * 3 + 1] = (Math.random() - 0.5) * 0.02

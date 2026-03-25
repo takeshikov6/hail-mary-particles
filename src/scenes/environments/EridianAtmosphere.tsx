@@ -27,7 +27,7 @@ const vertexShader = `
     float sizeVal = aSize * depthSize * (0.9 + 0.2 * turbulence);
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = sizeVal * (120.0 / -mvPosition.z);
+    gl_PointSize = sizeVal * (55.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -40,7 +40,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
+    float alpha = 1.0 - smoothstep(0.42, 0.5, d);
 
     // Upper atmosphere: pale ammonia blue
     vec3 upperColor = vec3(0.6, 0.65, 0.8);
@@ -68,7 +68,7 @@ export function EridianAtmosphere({ particleCount, speed, intensity, gravity }: 
   const meshRef = useRef<THREE.Points>(null)
   const materialRef = useRef<THREE.ShaderMaterial>(null)
 
-  const count = Math.min(particleCount || 5000, 14000)
+  const count = Math.min(particleCount || 12000, 30000)
 
   const { positions, velocities, phases, sizes, depths } = useMemo(() => {
     const pos = new Float32Array(count * 3)
@@ -97,7 +97,7 @@ export function EridianAtmosphere({ particleCount, speed, intensity, gravity }: 
       vel[i * 3 + 2] = (Math.random() - 0.5) * 0.02
 
       ph[i] = Math.random()
-      sz[i] = Math.random() * 3.0 + 1.5
+      sz[i] = Math.random() * 1.2 + 0.6
 
       // Depth: 0 = bottom, 1 = top (normalized y position)
       dp[i] = (bandY - yMin) / yRange

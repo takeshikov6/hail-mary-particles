@@ -20,7 +20,7 @@ const vertexShader = `
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     float sizeMult = 1.0 + aBrightness * 0.8;
-    gl_PointSize = aSize * sizeMult * pulse * (120.0 / -mvPosition.z);
+    gl_PointSize = aSize * sizeMult * pulse * (55.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -33,7 +33,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
+    float alpha = 1.0 - smoothstep(0.42, 0.5, d);
 
     // Near stars: bright white-yellow
     vec3 starColor = vec3(1.0, 0.95, 0.7);
@@ -54,7 +54,7 @@ export function PetrovaLine({ particleCount, speed, intensity, gravity }: SceneP
   const meshRef = useRef<THREE.Points>(null)
   const materialRef = useRef<THREE.ShaderMaterial>(null)
 
-  const count = Math.min(particleCount || 10000, 20000)
+  const count = Math.min(particleCount || 25000, 40000)
 
   const { positions, velocities, phases, sizes, brightness, progress } = useMemo(() => {
     const pos = new Float32Array(count * 3)
@@ -69,7 +69,7 @@ export function PetrovaLine({ particleCount, speed, intensity, gravity }: SceneP
 
     for (let i = 0; i < count; i++) {
       ph[i] = Math.random()
-      sz[i] = Math.random() * 2.0 + 1.5
+      sz[i] = Math.random() * 0.8 + 0.5
 
       if (i < starNodeCount / 2) {
         // Particles clustered at star A

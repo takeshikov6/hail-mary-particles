@@ -25,7 +25,7 @@ const vertexShader = `
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     // Taumoeba slightly larger than astrophage
     float baseSize = mix(aSize * 1.2, aSize * 0.8, aType);
-    gl_PointSize = baseSize * (120.0 / -mvPosition.z);
+    gl_PointSize = baseSize * (55.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -39,7 +39,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
+    float alpha = 1.0 - smoothstep(0.42, 0.5, d);
 
     // Taumoeba: deep red-violet to bright magenta
     vec3 tauDark = vec3(0.6, 0.1, 0.3);
@@ -65,7 +65,7 @@ export function Taumoeba({ particleCount, speed, intensity, gravity }: SceneProp
   const materialRef = useRef<THREE.ShaderMaterial>(null)
 
   // Default ~5000, max 14000
-  const count = Math.min(Math.max(particleCount, 100), 14000)
+  const count = Math.min(Math.max(particleCount, 100), 30000)
   const tauCount = Math.floor(count * 0.7)
   const astCount = count - tauCount
 
@@ -94,7 +94,7 @@ export function Taumoeba({ particleCount, speed, intensity, gravity }: SceneProp
       // 0 = taumoeba, 1 = astrophage
       typ[i] = i < tauCount ? 0 : 1
       ph[i] = Math.random()
-      sz[i] = Math.random() * 2.5 + 1.5
+      sz[i] = Math.random() * 1.0 + 0.5
       alv[i] = 1.0
     }
     return { positions: pos, velocities: vel, types: typ, phases: ph, sizes: sz, alive: alv }

@@ -19,7 +19,7 @@ const vertexShader = `
     vBrightness = pulse * uIntensity;
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    float baseSize = aSize * (120.0 / -mvPosition.z);
+    float baseSize = aSize * (55.0 / -mvPosition.z);
     // Core particles slightly larger, flares bigger
     float sizeMult = aType < 0.5 ? 1.2 : (aType > 1.5 ? 1.8 : 1.0);
     gl_PointSize = baseSize * sizeMult;
@@ -35,7 +35,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
+    float alpha = 1.0 - smoothstep(0.42, 0.5, d);
 
     // Core: bright yellow-white plasma
     vec3 coreColor = vec3(1.0, 0.95, 0.7);
@@ -69,7 +69,7 @@ export function TauCeti({ particleCount, speed, intensity, gravity }: SceneProps
   const meshRef = useRef<THREE.Points>(null)
   const materialRef = useRef<THREE.ShaderMaterial>(null)
 
-  const count = Math.min(particleCount || 6000, 16000)
+  const count = Math.min(particleCount || 15000, 30000)
 
   const { positions, velocities, phases, sizes, types } = useMemo(() => {
     const pos = new Float32Array(count * 3)
@@ -93,17 +93,17 @@ export function TauCeti({ particleCount, speed, intensity, gravity }: SceneProps
         // Core particles - tight sphere
         r = Math.random() * 2
         type = 0
-        sz[i] = Math.random() * 2.5 + 2.0
+        sz[i] = Math.random() * 1.0 + 0.8
       } else if (i < coreCount + astrophageCount) {
         // Astrophage shell
         r = 3.5 + Math.random() * 2.0
         type = 1
-        sz[i] = Math.random() * 2.0 + 1.5
+        sz[i] = Math.random() * 0.8 + 0.5
       } else {
         // Flare particles - start near core surface
         r = 1.5 + Math.random() * 1.0
         type = 2
-        sz[i] = Math.random() * 3.0 + 2.0
+        sz[i] = Math.random() * 1.2 + 0.8
       }
 
       pos[i * 3] = r * Math.sin(phi) * Math.cos(theta)

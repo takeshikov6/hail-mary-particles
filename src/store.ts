@@ -25,7 +25,7 @@ const defaults = {
   speed: 1,
   intensity: 1,
   gravity: 1,
-  particleCount: 3000,
+  particleCount: 20000,
   customValues: {} as Record<string, number>,
 }
 

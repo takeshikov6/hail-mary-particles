@@ -23,7 +23,7 @@ const vertexShader = `
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     float sizeMult = aType < 0.5 ? 0.8 : (1.0 + vAltitude * 0.5);
-    gl_PointSize = aSize * sizeMult * (120.0 / -mvPosition.z);
+    gl_PointSize = aSize * sizeMult * (55.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -37,7 +37,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float alpha = 1.0 - smoothstep(0.32, 0.48, d);
+    float alpha = 1.0 - smoothstep(0.42, 0.5, d);
 
     // Surface: dark ochre/brown
     vec3 surfaceColor = vec3(0.4, 0.3, 0.15);
@@ -68,7 +68,7 @@ export function Adrian({ particleCount, speed, intensity, gravity }: SceneProps)
   const meshRef = useRef<THREE.Points>(null)
   const materialRef = useRef<THREE.ShaderMaterial>(null)
 
-  const count = Math.min(particleCount || 4000, 12000)
+  const count = Math.min(particleCount || 10000, 25000)
 
   const { positions, velocities, phases, sizes, types, bandAngles } = useMemo(() => {
     const pos = new Float32Array(count * 3)
@@ -91,14 +91,14 @@ export function Adrian({ particleCount, speed, intensity, gravity }: SceneProps)
         // Surface particles
         r = Math.random() * 2
         type = 0
-        sz[i] = Math.random() * 1.5 + 1.0
+        sz[i] = Math.random() * 0.6 + 0.4
         ba[i] = 0
       } else {
         // Atmosphere particles in bands
         const band = Math.floor(Math.random() * 4) // 4 altitude bands
         r = 2.5 + band * 0.7 + Math.random() * 0.6
         type = 1
-        sz[i] = Math.random() * 2.0 + 1.5
+        sz[i] = Math.random() * 0.8 + 0.5
         ba[i] = band
       }
 
