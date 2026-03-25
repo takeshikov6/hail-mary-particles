@@ -1,0 +1,107 @@
+:root {
+  --bg-void: #060612;
+  --bg-sidebar: #0c0c20;
+  --bg-sidebar-hover: #141432;
+  --bg-surface: #1a1a3a;
+  --bg-control: #12122a;
+  --border-subtle: #1a1a3a;
+  --text-primary: #c8c8e0;
+  --text-secondary: #8888aa;
+  --text-muted: #5a5a7a;
+  --accent-characters: #4fc3f7;
+  --accent-ships: #b0bec5;
+  --accent-organisms: #76ff03;
+  --accent-stellar: #fff176;
+  --accent-environments: #80deea;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-surface);
+  border-radius: 2px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--bg-surface);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--text-primary);
+}
+
+@keyframes sceneInfoEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlayFlash {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+.scene-info-enter {
+  animation: sceneInfoEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scene-overlay-flash {
+  animation: overlayFlash 0.55s ease forwards;
+  pointer-events: none;
+}
+
+.toolbar-btn:hover {
+  background: #1a1a3a;
+  color: #d0d0f0;
+}
+
+.toolbar-btn:active {
+  background: #22224a;
+}
